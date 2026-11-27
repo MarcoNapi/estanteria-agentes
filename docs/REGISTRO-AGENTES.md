@@ -37,3 +37,12 @@ incumplidas y qué se corrigió.
   - Testing probó la búsqueda literal con `* . ( % _ , " \ [ ] { } | ^ $ + ?`.
 - **Siguiente paso:** commit y despliegue en producción.
 
+## Despliegue
+
+- **Orquestador:** commit `9c98fac` y despliegue en producción con `vercel --prod`. Variables de
+  entorno en Vercel: URL, clave publicable y clave secreta (esta como Secret).
+- **Vercel Authentication desactivada** (Deployment Protection), así que la URL es pública.
+- **Verificación sin sesión:** `/`, `/entrar` y `/registro` dan 200; `/estanteria` da 307 a
+  `/entrar`. Con el usuario de prueba, el login, el listado y las estadísticas funcionan en
+  producción.
+- **Logs de producción:** 0 errores.
