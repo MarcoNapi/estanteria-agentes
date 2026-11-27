@@ -44,7 +44,9 @@ Tabla `public.estanteria_books`:
 ## Listado `/estanteria`
 
 - Filtros por estado como pestañas o enlaces: Todos, Pendientes, Leyendo, Leídos (`?estado=`).
-- Buscador por título o autor (`?q=`, sin distinguir mayúsculas; usar `ilike` con el texto escapado).
+- Buscador por título o autor (`?q=`, sin distinguir mayúsculas). Todo carácter del usuario se busca
+  literalmente. PostgREST convierte `*` en comodín dentro de `ilike` y no permite escaparlo, así que se
+  usa `imatch` con el texto escapado como expresión regular literal (cambio decidido en la ronda 2).
 - Orden: más recientes primero.
 - Cada tarjeta muestra título, autor, estado, páginas, valoración (como "4/5" o estrellas accesibles con
   texto alternativo) y fecha de fin si existe. Tiene un selector de cambio rápido de estado y un enlace

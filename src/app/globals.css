@@ -1,26 +1,46 @@
 @import "tailwindcss";
 
+@theme {
+  --color-paper: #f4eee2;
+  --color-paper-deep: #e9e0cd;
+  --color-card: #fbf8f1;
+  --color-ink: #1e1b17;
+  --color-ink-soft: #46403a;
+  --color-ink-muted: #6f675b;
+  --color-line: #d6ccb8;
+  --color-line-strong: #b9ad96;
+  --color-bottle: #1f4d3a;
+  --color-bottle-dark: #15392a;
+  --color-bottle-soft: #dde7de;
+  --color-ochre: #9a6a1f;
+  --color-ochre-soft: #f1e4c8;
+  --color-oxblood: #7d2f2a;
+  --color-oxblood-soft: #f2dcd7;
+
+  --font-serif: var(--font-fraunces), "Iowan Old Style", Georgia, serif;
+  --font-sans: var(--font-source-sans), system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-bottle);
+  outline-offset: 2px;
+}
+
+::selection {
+  background-color: var(--color-bottle-soft);
+  color: var(--color-ink);
 }

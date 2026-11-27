@@ -1,69 +1,85 @@
-import Image from "next/image";
+import Link from "next/link";
+import { Shelf } from "@/components/landing/shelf";
+import { buttonPrimary, buttonSecondary } from "@/components/ui/styles";
+import { Wordmark } from "@/components/ui/wordmark";
 
-export default function Home() {
+const ADVANTAGES = [
+  {
+    numeral: "I",
+    title: "Tres estantes, todo en orden",
+    text: "Pendientes, leyendo y leídos. Cambia un libro de estante desde su tarjeta, sin formularios.",
+  },
+  {
+    numeral: "II",
+    title: "Tus números, sin hojas de cálculo",
+    text: "Páginas leídas, valoración media y libros terminados este año, siempre al día.",
+  },
+  {
+    numeral: "III",
+    title: "Solo para tus ojos",
+    text: "Tu estantería es privada. Nadie más puede ver, cambiar ni borrar tus libros.",
+  },
+];
+
+export default function HomePage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+    <div className="flex min-h-dvh flex-col">
+      <header className="mx-auto flex w-full max-w-5xl items-center justify-between gap-4 px-4 pt-6 sm:px-6">
+        <Wordmark />
+        <nav aria-label="Cuenta" className="flex items-center gap-1 sm:gap-2">
+          <Link href="/entrar" className="rounded-sm px-3 py-2 text-sm font-semibold text-ink-soft hover:text-ink">
+            Entrar
+          </Link>
+          <Link href="/registro" className={`${buttonSecondary} px-3 sm:px-4`}>
+            Crear cuenta
+          </Link>
+        </nav>
+      </header>
+
+      <main className="flex-1">
+        <section className="mx-auto grid w-full max-w-5xl gap-12 px-4 pb-16 pt-12 sm:px-6 md:grid-cols-[1.1fr_1fr] md:items-end md:pt-20">
+          <div>
+            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-bottle">Registro personal de lecturas</p>
+            <h1 className="mt-4 font-serif text-5xl font-semibold leading-[1.02] tracking-tight text-balance sm:text-6xl">
+              Cada libro, en su sitio.
+            </h1>
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-soft">
+              Estantería es tu cuaderno de lecturas: apunta lo que quieres leer, sigue lo que tienes entre manos y
+              guarda lo que has terminado con tu valoración.
+            </p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <Link href="/registro" className={`${buttonPrimary} px-6 py-3 text-base`}>
+                Crear cuenta
+              </Link>
+              <Link href="/entrar" className={`${buttonSecondary} px-6 py-3 text-base`}>
+                Entrar
+              </Link>
+            </div>
+          </div>
+          <Shelf />
+        </section>
+
+        <section aria-labelledby="ventajas" className="border-y border-line bg-card/60">
+          <div className="mx-auto w-full max-w-5xl px-4 py-14 sm:px-6">
+            <h2 id="ventajas" className="font-serif text-2xl font-semibold tracking-tight">
+              Pensada para quien lee
+            </h2>
+            <ol className="mt-8 grid gap-8 md:grid-cols-3 md:gap-10">
+              {ADVANTAGES.map((advantage) => (
+                <li key={advantage.numeral} className="border-t-2 border-ink pt-4">
+                  <span className="font-serif text-sm font-semibold text-bottle">{advantage.numeral}</span>
+                  <h3 className="mt-1 font-serif text-xl font-semibold">{advantage.title}</h3>
+                  <p className="mt-2 leading-relaxed text-ink-soft">{advantage.text}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
       </main>
+
+      <footer className="mx-auto w-full max-w-5xl px-4 py-8 text-sm text-ink-muted sm:px-6">
+        Estantería. Un registro de lecturas sencillo y privado.
+      </footer>
     </div>
   );
 }
